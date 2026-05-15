@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Notas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>📚 Controle de Notas</h1>
+            <p class="subtitle">Acompanhe suas notas e saiba quanto precisa para passar</p>
+        </header>
+
+        <div class="grid">
+            <!-- Sidebar - Lista de Matérias -->
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Matérias</h2>
+                        <button class="btn" onclick="mostrarFormMateria()">+</button>
+                    </div>
+
+                    <div id="formNovaMateria" class="hidden"
+                        style="background: #dbeafe; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <div class="form-group">
+                            <input type="text" id="nomeMateria" placeholder="Nome da matéria">
+                        </div>
+                        <div class="form-group">
+                            <label>Nota da etapa</label>
+                            <input type="number" id="notaEtapa" value="35" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Porcentagem mínima para passar</label>
+                            <div class="input-porcentagem">
+                                <input type="number" id="notaMinima" value="60" step="1" min="0" max="100">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn" onclick="adicionarMateria()">Adicionar</button>
+                            <button class="btn btn-secondary" onclick="esconderFormMateria()">Cancelar</button>
+                        </div>
+                    </div>
+
+                    <div id="listaMaterias"></div>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div>
+                <div id="conteudoPrincipal"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
